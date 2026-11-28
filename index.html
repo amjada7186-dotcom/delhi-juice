@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Delhi Juice - Bhabha Nagar Gate, Kanpur | Smart QR &amp; 1.5km Delivery</title>
+<style>
+  :root {
+    --primary: #ea580c;
+    --primary-dark: #c2410c;
+    --primary-soft: #fff7ed;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --blue: #2563eb;
+    --amber: #d97706;
+    --red: #dc2626;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 14px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 108px;
+    overflow-x: hidden;
+    line-height: 1.45;
+  }
+
+  /* Header */
+  .app-header {
+    background: linear-gradient(135deg, #c2410c 0%, #ea580c 55%, #f97316 100%);
+    color: #ffffff;
+    padding: 13px 16px 15px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.24);
+  }
+
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-title {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+  .context-pill {
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.24);
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-weight: 700;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    opacity: 0.94;
+    margin-top: 2px;
+  }
+
+  .partner-join-btn {
+    background: #0f172a;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+
+  /* Quick Bar */
+  .quick-strip {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .quick-strip::-webkit-scrollbar { display: none; }
+
+  .chip-btn {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .chip-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+
+  /* Mode Switcher */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #e2e8f0;
+    padding: 4px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    padding: 10px 6px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .mode-btn.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Menu Cards */
+  .menu-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .menu-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .menu-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .fresh-tag {
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px solid #a7f3d0;
+    white-space: nowrap;
+  }
+
+  .variant-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .var-tile {
+    border: 1px solid #fed7aa;
+    background: var(--primary-soft);
+    border-radius: 11px;
+    padding: 9px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .var-tile.selected {
+    background: #ffedd5;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+
+  .var-size {
+    font-size: 12px;
+    font-weight: 700;
+    color: #7c2d12;
+  }
+
+  .var-price {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+
+  .add-pill {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--primary);
+    background: #ffffff;
+    padding: 4px 9px;
+    border-radius: 7px;
+    border: 1px solid #fdba74;
+  }
+
+  .qty-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary);
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  .qty-box button {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 0 5px;
+  }
+
+  /* Floating Cart */
+  .cart-float {
+    position: fixed;
+    bottom: 14px;
+    left: 14px;
+    right: 14px;
+    max-width: 732px;
+    margin: 0 auto;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 13px 18px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.34);
+    z-index: 45;
+    cursor: pointer;
+  }
+
+  /* Buttons & Forms */
+  .btn {
+    border: none;
+    border-radius: 11px;
+    padding: 11px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .btn-block { width: 100%; }
+  .btn-primary { background: var(--primary); color: #ffffff; }
+  .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+  .btn-emerald { background: var(--emerald); color: #ffffff; }
+  .btn-blue { background: var(--blue); color: #ffffff; }
+  .btn-red { background: var(--red); color: #ffffff; }
+  .btn-dark { background: #0f172a; color: #ffffff; }
+  .btn-outline { background: #ffffff; color: var(--text); border: 1px solid var(--border); }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 10px;
+    background: #ffffff;
+    color: var(--text);
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+  }
+
+  /* Tags & Banners */
+  .tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .tag-green { background: #dcfce7; color: #166534; }
+  .tag-amber { background: #fef3c7; color: #92400e; }
+  .tag-red { background: #fee2e2; color: #991b1b; }
+  .tag-blue { background: #dbeafe; color: #1e40af; }
+
+  .banner {
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .banner-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .banner-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .banner-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  .banner-info { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
+
+  /* Stepper */
+  .stepper {
+    display: flex;
+    justify-content: space-between;
+    margin: 14px 0;
+  }
+  .step-item {
+    flex: 1;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .step-item.done { color: var(--emerald); }
+  .step-circle {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 4px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .step-item.done .step-circle { background: var(--emerald); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    z-index: 70;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .modal-sheet {
+    background: #ffffff;
+    width: 100%;
+    max-width: 760px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+    padding: 18px;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: #f1f5f9;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Staff Login Tabs */
+  .portal-role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .portal-role-btn {
+    border: none;
+    background: transparent;
+    padding: 9px 6px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #475569;
+    cursor: pointer;
+  }
+
+  .portal-role-btn.active {
+    background: #0f172a;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+  }
+
+  /* Staff ID Card Row */
+  .staff-id-row {
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .id-code-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  /* QR Standees */
+  .qr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .qr-standee {
+    border: 1.5px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    background: #ffffff;
+  }
+  .qr-svg-wrap {
+    width: 136px;
+    height: 136px;
+    margin: 8px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .toast {
+    position: fixed;
+    top: 76px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 9px 18px;
+    border-radius: 24px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 95;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    white-space: nowrap;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (min-width: 640px) {
+    .modal-backdrop { align-items: center; padding: 16px; }
+    .modal-sheet { border-radius: 20px; }
+  }
+
+  @media print {
+    .no-print { display: none !important; }
+    body { background: #ffffff; padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toastEl" class="toast hidden"></div>
+
+<!-- HEADER -->
+<header class="app-header no-print">
+  <div class="header-inner">
+    <div>
+      <div class="brand-title">
+        <span>🥤 Delhi Juice</span>
+        <span class="context-pill" id="activeContextBadge">Table 1</span>
+      </div>
+      <div class="brand-sub">Bhabha Nagar Gate, Sanigawa Road, Kanpur Nagar 208021</div>
+    </div>
+    <button type="button" class="partner-join-btn" data-action="open-partner-portal">🤝 Partner Join</button>
+  </div>
+</header>
+
+<!-- =========================================================
+     VIEW 1: CUSTOMER ORDERING & LIVE TRACKING
+========================================================= -->
+<main id="panelCustomer" class="container no-print">
+  <div class="quick-strip">
+    <button type="button" class="chip-btn" data-action="open-track">📍 Track Order</button>
+    <button type="button" class="chip-btn" data-action="call-waiter">🔔 Call Waiter</button>
+    <button type="button" class="chip-btn" data-action="open-wifi">📶 Free WiFi</button>
+    <button type="button" class="chip-btn" data-action="open-help" data-role="customer">❓ Help</button>
+  </div>
+
+  <!-- Order Mode Tabs -->
+  <div class="mode-grid">
+    <button type="button" class="mode-btn active" id="modeDineBtn" data-action="set-mode" data-mode="Dine-In">🪑 Dine-In</button>
+    <button type="button" class="mode-btn" id="modeCounterBtn" data-action="set-mode" data-mode="Counter">🛍️ Counter</button>
+    <button type="button" class="mode-btn" id="modeDeliveryBtn" data-action="set-mode" data-mode="Delivery">🛵 1.5km Delivery</button>
+  </div>
+
+  <!-- Dine-In Table Selector -->
+  <div id="dineTableCard" class="card" style="display:flex; justify-content:space-between; align-items:center; padding:11px 14px; gap:10px;">
+    <div>
+      <strong style="font-size:13px;">Select Your Table Number</strong>
+      <div style="font-size:11px; color:var(--muted);">Fresh juice served directly to your table</div>
+    </div>
+    <select id="tableSelectEl" style="padding:8px 12px; border-radius:9px; border:1px solid #cbd5e1; font-weight:800; font-size:13px; background:#ffffff; color:#0f172a;">
+      <option value="Table 1">Table 1</option>
+      <option value="Table 2">Table 2</option>
+      <option value="Table 3">Table 3</option>
+      <option value="Table 4">Table 4</option>
+      <option value="Table 5">Table 5</option>
+    </select>
+  </div>
+
+  <!-- 1.5 km Delivery Verification Card -->
+  <div id="deliveryGeoCard" class="card hidden" style="border-color:#93c5fd; background:#f8fafc;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap;">
+      <strong style="font-size:14px; color:#1e3a8a;">🛵 1.5 km Home Delivery Zone</strong>
+      <span id="geoBadge" class="tag tag-amber">Verification Required</span>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+      Delivery strictly within <b><span id="radiusLabel">1.5</span> km</b> of <b>Delhi Juice, Bhabha Nagar Gate, Sanigawa Road, Kanpur Nagar 208021</b>. Min order ₹<span id="minOrderLabel">60</span>.
+    </p>
+    <div style="margin-bottom:10px;">
+      <a target="_blank" rel="noopener" href="https://maps.app.goo.gl/vKNLWMD5hANGc3Lo8?g_st=ac" class="tag tag-blue" style="text-decoration:none;">
+        📍 View Shop on Google Maps
+      </a>
+    </div>
+
+    <button type="button" class="btn btn-blue btn-block" data-action="verify-gps">
+      📍 Option 1: Auto-Verify My Live GPS (1.5km Check)
+    </button>
+
+    <div style="text-align:center; font-size:11px; font-weight:800; color:var(--muted); margin:9px 0;">
+      — OR IF GPS IS OFF / NOT WORKING —
+    </div>
+
+    <label class="form-label" style="color:#1e3a8a;">Option 2: Select Your Area / Landmark (Within 1.5 km)</label>
+    <div style="display:flex; gap:8px;">
+      <select id="manualAreaSelect" class="form-input" style="margin-bottom:0; flex:1;"></select>
+      <button type="button" class="btn btn-emerald" data-action="confirm-area">Confirm Area</button>
+    </div>
+
+    <div id="geoMessageBox" style="margin-top:9px;"></div>
+  </div>
+
+  <!-- Fresh Juice Menu -->
+  <div id="customerMenuContainer"></div>
+</main>
+
+<!-- Floating Checkout Bar -->
+<div id="floatingCartBar" class="cart-float hidden no-print" data-action="open-checkout">
+  <div>
+    <div style="font-size:12px; opacity:0.85;" id="cartItemsSummary">0 Items</div>
+    <div style="font-size:18px; font-weight:800;" id="cartAmountSummary">₹0</div>
+  </div>
+  <div style="background:var(--primary); padding:9px 16px; border-radius:11px; font-weight:800; font-size:13px;">
+    Checkout &amp; Pay →
+  </div>
+</div>
+
+<!-- =========================================================
+     VIEW 2: ORDER PREPARE WORKER PANEL
+========================================================= -->
+<section id="panelKitchen" class="container hidden">
+  <div class="card" style="background:linear-gradient(135deg, #c2410c, #ea580c); color:#ffffff; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+    <div>
+      <strong style="font-size:15px;">👨‍🍳 Order Prepare Panel</strong>
+      <div style="font-size:11px; opacity:0.9;" id="kitchenWorkerBadge">Order Prepare Worker</div>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button type="button" class="btn btn-outline" style="padding:7px 10px;" data-action="open-help" data-role="kitchen">🆘 Worker Help</button>
+      <button type="button" class="btn btn-dark" style="padding:7px 10px;" data-action="staff-logout">Logout</button>
+    </div>
+  </div>
+
+  <div id="kitchenWaiterAlerts"></div>
+  <div id="kitchenOrdersList"></div>
+</section>
+
+<!-- =========================================================
+     VIEW 3: DELIVERY PARTNER PANEL (1.5 KM RIDERS)
+========================================================= -->
+<section id="panelDelivery" class="container hidden">
+  <div class="card" style="background:linear-gradient(135deg, #1e3a8a, #2563eb); color:#ffffff; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+    <div>
+      <strong style="font-size:15px;">🛵 Delivery Partner Panel (1.5km)</strong>
+      <div style="font-size:11px; opacity:0.9;" id="deliveryRiderBadge">Delivery Partner</div>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button type="button" class="btn btn-outline" style="padding:7px 10px;" data-action="open-help" data-role="delivery">🆘 Rider Help</button>
+      <button type="button" class="btn btn-dark" style="padding:7px 10px;" data-action="staff-logout">Logout</button>
+    </div>
+  </div>
+
+  <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+    <div>
+      <strong style="font-size:13px;">🏪 Shop Return Point</strong>
+      <div style="font-size:11px; color:var(--muted);">Bhabha Nagar Gate, Sanigawa Road, Kanpur Nagar 208021</div>
+    </div>
+    <a target="_blank" rel="noopener" href="https://maps.app.goo.gl/vKNLWMD5hANGc3Lo8?g_st=ac" class="btn btn-outline" style="padding:8px 11px;">
+      🗺️ Shop Map
+    </a>
+  </div>
+
+  <div id="deliveryRiderOrdersList"></div>
+</section>
+
+<!-- =========================================================
+     VIEW 4: OWNER CONTROL CENTER
+========================================================= -->
+<section id="panelOwner" class="container hidden">
+  <div class="card no-print" style="background:linear-gradient(135deg, #0f172a, #1e293b); color:#ffffff; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+    <div>
+      <strong style="font-size:15px;">👑 Owner Control Center</strong>
+      <div style="font-size:11px; opacity:0.85;">Delhi Juice • Bhabha Nagar Gate, Kanpur</div>
+    </div>
+    <button type="button" class="btn btn-primary" style="padding:7px 12px;" data-action="staff-logout">Logout</button>
+  </div>
+
+  <div class="quick-strip no-print">
+    <button type="button" class="chip-btn active" id="oSubOrdersBtn" data-action="owner-sub" data-sub="orders">📋 Live Orders</button>
+    <button type="button" class="chip-btn" id="oSubIdsBtn" data-action="owner-sub" data-sub="ids">🆔 Staff &amp; Delivery IDs</button>
+    <button type="button" class="chip-btn" id="oSubShopBtn" data-action="owner-sub" data-sub="shop">📍 1.5km Shop &amp; PIN</button>
+    <button type="button" class="chip-btn" id="oSubPricesBtn" data-action="owner-sub" data-sub="prices">🥤 Menu Prices</button>
+    <button type="button" class="chip-btn" id="oSubQrsBtn" data-action="owner-sub" data-sub="qrs">🖨️ Table QRs</button>
+  </div>
+
+  <!-- Owner Sub 1: Live Orders & UPI Verification -->
+  <div id="oSubOrders">
+    <div id="ownerWaiterAlerts"></div>
+
+    <div class="card" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; text-align:center;">
+      <div>
+        <div style="font-size:11px; color:var(--muted);">Today's Sales</div>
+        <div style="font-size:18px; font-weight:800; color:var(--emerald);" id="ownerSalesToday">₹0</div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:var(--muted);">Active Orders</div>
+        <div style="font-size:18px; font-weight:800; color:var(--primary);" id="ownerActiveCount">0</div>
+      </div>
+      <div>
+        <div style="font-size:11px; color:var(--muted);">UPI Pending</div>
+        <div style="font-size:18px; font-weight:800; color:var(--amber);" id="ownerUpiPendingCount">0</div>
+      </div>
+    </div>
+
+    <div class="quick-strip">
+      <button type="button" class="chip-btn active" id="oFltAll" data-action="owner-filter" data-flt="ALL">All Orders</button>
+      <button type="button" class="chip-btn" id="oFltVerify" data-action="owner-filter" data-flt="VERIFY">⏳ Verify UPI</button>
+      <button type="button" class="chip-btn" id="oFltPrep" data-action="owner-filter" data-flt="PREP">🥤 Preparing</button>
+      <button type="button" class="chip-btn" id="oFltDone" data-action="owner-filter" data-flt="DONE">✅ Completed</button>
+      <button type="button" class="chip-btn" id="oFltCancel" data-action="owner-filter" data-flt="CANCELLED">❌ Cancelled</button>
+    </div>
+
+    <div id="ownerOrdersList"></div>
+  </div>
+
+  <!-- Owner Sub 2: Unique Worker & Delivery Partner ID Manager -->
+  <div id="oSubIds" class="hidden">
+    <div class="card" style="background:#f8fafc; border-color:#cbd5e1;">
+      <strong style="font-size:14px; display:block; margin-bottom:4px;">➕ Create Unique Worker / Delivery Partner ID</strong>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
+        Issue a unique ID for each Order Prepare Worker or Delivery Partner. Share only the ID — they will create their own personal password on first login.
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label class="form-label">Select Role *</label>
+          <select id="newStaffRole" class="form-input">
+            <option value="kitchen">👨‍🍳 Order Prepare Worker</option>
+            <option value="delivery">🛵 Delivery Partner</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Staff Full Name *</label>
+          <input type="text" id="newStaffName" class="form-input" placeholder="e.g. Amit Kumar" />
+        </div>
+      </div>
+
+      <label class="form-label">Mobile Number (Optional)</label>
+      <input type="tel" id="newStaffPhone" maxlength="10" class="form-input" placeholder="10-digit mobile number" />
+
+      <label class="form-label">Unique Login ID (Auto-Generated or Custom)</label>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <input type="text" id="newStaffUniqueId" class="form-input" style="margin-bottom:0; font-family:monospace; font-weight:800; text-transform:uppercase;" />
+        <button type="button" class="btn btn-outline" data-action="regen-staff-id">🔄 Generate New ID</button>
+      </div>
+
+      <button type="button" class="btn btn-emerald btn-block" data-action="create-staff-id">✅ Create &amp; Activate Unique ID</button>
+    </div>
+
+    <div class="card">
+      <strong style="font-size:14px; display:block; margin-bottom:8px;">👨‍🍳 Order Prepare Worker IDs</strong>
+      <div id="ownerKitchenAccountsList"></div>
+    </div>
+
+    <div class="card">
+      <strong style="font-size:14px; display:block; margin-bottom:8px;">🛵 Delivery Partner IDs (1.5km Riders)</strong>
+      <div id="ownerDeliveryAccountsList"></div>
+    </div>
+  </div>
+
+  <!-- Owner Sub 3: 1.5km Shop Location & Private PIN -->
+  <div id="oSubShop" class="hidden">
+    <div class="card">
+      <strong style="font-size:15px; display:block; margin-bottom:4px;">📍 Shop Location &amp; 1.5 km Delivery Fence</strong>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+        Shop: <b>Bhabha Nagar Gate, Sanigawa Road, Kanpur Nagar 208021</b>
+      </p>
+      <div style="margin-bottom:10px;">
+        <a target="_blank" rel="noopener" href="https://maps.app.goo.gl/vKNLWMD5hANGc3Lo8?g_st=ac" class="btn btn-outline" style="width:100%; justify-content:center;">
+          🗺️ Open Saved Shop Google Maps Link
+        </a>
+      </div>
+      <button type="button" class="btn btn-blue btn-block" style="margin-bottom:8px;" data-action="capture-shop-gps">
+        📡 Auto-Capture Current Shop GPS Location
+      </button>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label class="form-label">Shop Latitude</label>
+          <input type="number" step="0.000001" id="cfgShopLat" class="form-input" />
+        </div>
+        <div>
+          <label class="form-label">Shop Longitude</label>
+          <input type="number" step="0.000001" id="cfgShopLng" class="form-input" />
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+        <div>
+          <label class="form-label">Radius (km)</label>
+          <input type="number" step="0.1" id="cfgRadiusKm" class="form-input" />
+        </div>
+        <div>
+          <label class="form-label">Min Order (₹)</label>
+          <input type="number" id="cfgMinOrder" class="form-input" />
+        </div>
+        <div>
+          <label class="form-label">Delivery Fee (₹)</label>
+          <input type="number" id="cfgDelFee" class="form-input" />
+        </div>
+      </div>
+
+      <label class="form-label">Approved 1.5km Local Areas (Comma-separated)</label>
+      <input type="text" id="cfgLocalAreas" class="form-input" />
+
+      <hr style="margin:12px 0; border:none; border-top:1px solid var(--border);" />
+      <strong style="font-size:14px; display:block; margin-bottom:6px;">🔐 Change Private Owner PIN</strong>
+      <label class="form-label">New Owner Master PIN</label>
+      <input type="password" id="cfgOwnerPin" class="form-input" placeholder="Leave blank to keep current PIN" />
+
+      <hr style="margin:12px 0; border:none; border-top:1px solid var(--border);" />
+      <strong style="font-size:14px; display:block; margin-bottom:6px;">☁️ Optional Firebase Multi-Device Sync &amp; SMS Key</strong>
+      <label class="form-label">Firebase Realtime Database URL</label>
+      <input type="text" id="cfgFirebaseUrl" class="form-input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+
+      <label class="form-label">Fast2SMS API Key</label>
+      <input type="text" id="cfgSmsKey" class="form-input" placeholder="Optional Fast2SMS key" />
+
+      <button type="button" class="btn btn-emerald btn-block" data-action="save-settings">✅ Save All Settings</button>
+    </div>
+  </div>
+
+  <!-- Owner Sub 4: Menu Price Editor -->
+  <div id="oSubPrices" class="hidden">
+    <div class="card">
+      <strong style="font-size:15px; display:block; margin-bottom:10px;">🥤 Update Juice Rates</strong>
+      <div id="ownerPriceEditor"></div>
+      <button type="button" class="btn btn-primary btn-block" data-action="save-prices">💾 Save Updated Rates</button>
+    </div>
+  </div>
+
+  <!-- Owner Sub 5: Printable Table QRs -->
+  <div id="oSubQrs" class="hidden">
+    <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <strong style="font-size:14px;">Printable Table &amp; 1.5km Delivery QRs</strong>
+        <div style="font-size:11px; color:var(--muted);">Works 100% offline</div>
+      </div>
+      <button type="button" class="btn btn-blue" data-action="print-qrs">🖨️ Print All</button>
+    </div>
+    <div id="ownerQrGrid" class="qr-grid"></div>
+  </div>
+</section>
+
+<!-- =========================================================
+     MODAL 1: PARTNER JOIN & STAFF PORTAL (ZERO PASSWORD HINTS)
+========================================================= -->
+<div id="staffPortalModal" class="modal-backdrop hidden no-print">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <strong>🤝 Partner Join &amp; Staff Portal</strong>
+      <button type="button" class="modal-close" data-close="staffPortalModal">×</button>
+    </div>
+
+    <div class="portal-role-grid">
+      <button type="button" class="portal-role-btn active" id="pRoleKitchenBtn" data-action="portal-role" data-role="kitchen">👨‍🍳 Order Prepare</button>
+      <button type="button" class="portal-role-btn" id="pRoleDeliveryBtn" data-action="portal-role" data-role="delivery">🛵 Delivery</button>
+      <button type="button" class="portal-role-btn" id="pRoleOwnerBtn" data-action="portal-role" data-role="owner">👑 Owner</button>
+    </div>
+
+    <!-- Owner Master Login -->
+    <div id="ownerLoginForm" class="hidden">
+      <label class="form-label">Owner Security PIN *</label>
+      <input type="password" id="inpOwnerMasterPin" class="form-input" placeholder="Enter Owner Security PIN" />
+      <button type="button" class="btn btn-dark btn-block" data-action="login-owner">👑 Unlock Owner Control Center</button>
+    </div>
+
+    <!-- Worker / Delivery Partner Unique ID + Self-Set Password Login -->
+    <div id="workerLoginForm">
+      <label class="form-label" id="workerIdFieldLabel">Assigned Order Prepare Worker ID *</label>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <input type="text" id="inpLoginStaffId" class="form-input" style="margin-bottom:0; text-transform:uppercase; font-family:monospace; font-weight:800;" placeholder="Enter your Unique ID" />
+        <button type="button" class="btn btn-dark" data-action="verify-staff-id">Verify ID</button>
+      </div>
+
+      <!-- Existing Password Step -->
+      <div id="workerExistingPassBox" class="hidden">
+        <div class="banner banner-info" id="workerWelcomeBanner">Enter your personal password to login.</div>
+        <label class="form-label">Your Personal Password *</label>
+        <input type="password" id="inpExistingStaffPass" class="form-input" placeholder="Enter your personal password" />
+        <button type="button" class="btn btn-emerald btn-block" data-action="login-worker-existing">🔓 Login</button>
+      </div>
+
+      <!-- First-Time Self-Set Password Step -->
+      <div id="workerFirstSetupBox" class="hidden">
+        <div class="banner banner-ok" id="workerSetupBanner">First-time login! Create your own personal password.</div>
+        <label class="form-label">Create Personal Password (Min 4 characters) *</label>
+        <input type="password" id="inpNewWorkerPass1" class="form-input" placeholder="Create personal password" />
+        <label class="form-label">Confirm Personal Password *</label>
+        <input type="password" id="inpNewWorkerPass2" class="form-input" placeholder="Confirm personal password" />
+        <button type="button" class="btn btn-primary btn-block" data-action="login-worker-setup">🔐 Set Password &amp; Login</button>
+      </div>
+    </div>
+
+    <div id="portalLoginError" class="banner banner-err hidden" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 2: CHECKOUT & STRICT 12-DIGIT UPI UTR VERIFICATION
+========================================================= -->
+<div id="checkoutModal" class="modal-backdrop hidden no-print">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <strong style="font-size:16px;">🧾 Complete Your Order</strong>
+      <button type="button" class="modal-close" data-close="checkoutModal">×</button>
+    </div>
+
+    <div id="chkSummaryItems" style="margin-bottom:10px;"></div>
+
+    <div class="card" style="background:#f8fafc; padding:10px 12px;">
+      <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+        <span>Order Type:</span>
+        <strong id="chkTypeLabel">Dine-In (Table 1)</strong>
+      </div>
+      <div id="chkFeeLine" class="hidden" style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+        <span>Delivery Fee:</span>
+        <strong id="chkFeeAmount">₹0</strong>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:16px; border-top:1px solid var(--border); padding-top:6px; margin-top:4px;">
+        <strong>Total Payable:</strong>
+        <strong style="color:var(--primary);" id="chkTotalAmount">₹0</strong>
+      </div>
+    </div>
+
+    <label class="form-label">Customer Name *</label>
+    <input type="text" id="inpCustName" class="form-input" placeholder="Enter your full name" />
+
+    <label class="form-label">10-Digit Mobile Number (For Live Order Tracking) *</label>
+    <input type="tel" id="inpCustPhone" maxlength="10" class="form-input" placeholder="e.g. 9876543210" />
+
+    <div id="chkDeliveryFields" class="hidden">
+      <label class="form-label">Complete Delivery Address (Within 1.5 km of Bhabha Nagar Gate) *</label>
+      <input type="text" id="inpCustAddress" class="form-input" placeholder="House No, Street / Landmark, Sanigawa Road, Kanpur 208021" />
+      <div id="chkGeoStatusBanner" class="banner banner-warn">⚠️ Verify your 1.5km GPS or Local Area before placing delivery order.</div>
+    </div>
+
+    <label class="form-label">Select Payment Method *</label>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
+      <button type="button" class="chip-btn active" id="btnPayCash" data-action="pay-mode" data-pay="CASH" style="justify-content:center; padding:11px;">
+        💵 Cash (COD / Table)
+      </button>
+      <button type="button" class="chip-btn" id="btnPayUpi" data-action="pay-mode" data-pay="UPI" style="justify-content:center; padding:11px;">
+        📲 Online UPI Payment
+      </button>
+    </div>
+
+    <!-- STRICT UPI TRANSACTION ID GATE -->
+    <div id="upiVerificationSection" class="card hidden" style="background:#fff7ed; border-color:#fdba74;">
+      <div style="text-align:center;">
+        <strong style="font-size:14px; color:#9a3412;">Pay <span id="upiPayableText">₹0</span> via UPI to Place Order</strong>
+        <div style="font-size:12px; color:#7c2d12; margin:2px 0 8px;">Official UPI ID: <b>9415706512@mbk</b> (Delhi Juice)</div>
+        <div id="checkoutUpiQrSvg" style="width:160px; height:160px; margin:0 auto; background:#ffffff; padding:6px; border-radius:10px; border:1px solid #fed7aa; display:flex; align-items:center; justify-content:center;"></div>
+        <div style="margin:8px 0;">
+          <a id="checkoutUpiAppLink" href="#" class="btn btn-blue">⚡ Open UPI App to Pay</a>
+        </div>
+      </div>
+
+      <div style="border-top:1px dashed #fdba74; padding-top:10px; margin-top:8px;">
+        <label class="form-label" style="color:#9a3412;">Enter Exact 12-Digit UPI Transaction / UTR ID *</label>
+        <input type="tel" id="inpUpiUtr" maxlength="12" class="form-input" placeholder="12-digit UTR number (e.g. 432981726354)" />
+        <div style="font-size:11px; color:#9a3412; margin-top:-6px; margin-bottom:8px;">
+          Order is placed only after valid 12-digit UTR entry &amp; verification. Wrong/fake UTR cancels the order.
+        </div>
+        <label style="display:flex; align-items:flex-start; gap:8px; font-size:12px; font-weight:700; color:#7c2d12; cursor:pointer;">
+          <input type="checkbox" id="chkUpiPaidConfirm" style="margin-top:2px;" />
+          <span>I confirm online payment is successful and my 12-digit Transaction ID is genuine.</span>
+        </label>
+      </div>
+    </div>
+
+    <div id="checkoutErrorBanner" class="banner banner-err hidden"></div>
+    <button type="button" id="btnSubmitOrder" class="btn btn-primary btn-block" data-action="place-order">
+      ✅ Confirm &amp; Place Order
+    </button>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 3: LIVE ORDER & DELIVERY TRACKER
+========================================================= -->
+<div id="trackModal" class="modal-backdrop hidden no-print">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <strong style="font-size:16px;">📍 Live Order &amp; Delivery Tracking</strong>
+      <button type="button" class="modal-close" data-close="trackModal">×</button>
+    </div>
+
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <input type="text" id="trackQueryInput" class="form-input" style="margin:0;" placeholder="Order ID (e.g. DJ101) or 10-digit Mobile" />
+      <button type="button" class="btn btn-primary" data-action="search-track">Track</button>
+    </div>
+
+    <div id="trackOutputBox"></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 4: HELP & SUPPORT CENTER
+========================================================= -->
+<div id="helpModal" class="modal-backdrop hidden no-print">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <strong style="font-size:16px;" id="helpModalTitle">🆘 Help &amp; Support Center</strong>
+      <button type="button" class="modal-close" data-close="helpModal">×</button>
+    </div>
+    <div id="helpModalBody"></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL 5: WIFI MODAL
+========================================================= -->
+<div id="wifiModal" class="modal-backdrop hidden no-print">
+  <div class="modal-sheet" style="text-align:center;">
+    <div class="modal-header">
+      <strong>📶 Free Customer WiFi</strong>
+      <button type="button" class="modal-close" data-close="wifiModal">×</button>
+    </div>
+    <div class="card" style="background:#f8fafc;">
+      <div style="font-size:12px; color:var(--muted);">WiFi Network Name (SSID)</div>
+      <div style="font-size:19px; font-weight:800; margin:4px 0;">Realme p2 pro 5g</div>
+      <span class="tag tag-green">Password: None (Open Network)</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-block" data-close="wifiModal">Close</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================
+     1. OFFLINE QR CODE GENERATOR (ZERO EXTERNAL DEPENDENCY)
+  ========================================================= */
+  const OfflineQR = (function() {
+    const GF_EXP = new Array(512), GF_LOG = new Array(256);
+    let x = 1;
+    for (let i = 0; i < 255; i++) { GF_EXP[i] = x; GF_LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+    for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+    function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : GF_EXP[GF_LOG[a] + GF_LOG[b]]; }
+    function rsGenPoly(nsym) {
+      let g = [1];
+      for (let i = 0; i < nsym; i++) {
+        const next = new Array(g.length + 1).fill(0);
+        for (let j = 0; j < g.length; j++) { next[j] ^= g[j]; next[j + 1] ^= gfMul(g[j], GF_EXP[i]); }
+        g = next;
+      }
+      return g;
+    }
+    function rsEncode(data, nsym) {
+      const gen = rsGenPoly(nsym);
+      const res = data.concat(new Array(nsym).fill(0));
+      for (let i = 0; i < data.length; i++) {
+        const coef = res[i];
+        if (coef !== 0) { for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef); }
+      }
+      return res.slice(data.length);
+    }
+    const VERSIONS = [
+      null,
+      { size: 21, data: 19, ec: 7, align: [] },
+      { size: 25, data: 34, ec: 10, align: [6, 18] },
+      { size: 29, data: 55, ec: 15, align: [6, 22] },
+      { size: 33, data: 80, ec: 20, align: [6, 26] },
+      { size: 37, data: 108, ec: 26, align: [6, 30] },
+      { size: 41, data: 136, ec: 36, align: [6, 34] },
+      { size: 45, data: 156, ec: 40, align: [6, 22, 38] },
+      { size: 49, data: 194, ec: 48, align: [6, 24, 42] },
+      { size: 53, data: 232, ec: 60, align: [6, 26, 46] },
+      { size: 57, data: 274, ec: 72, align: [6, 28, 50] }
+    ];
+    function encodeBytes(text) {
+      const bytes = Array.from(new TextEncoder().encode(text));
+      let ver = 1;
+      while (ver < VERSIONS.length && VERSIONS[ver].data < bytes.length + 3) ver++;
+      if (ver >= VERSIONS.length) ver = VERSIONS.length - 1;
+      const info = VERSIONS[ver];
+      const maxBytes = info.data - (ver >= 10 ? 3 : 2);
+      const payload = bytes.slice(0, maxBytes);
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(4, 4);
+      pushBits(payload.length, ver >= 10 ? 16 : 8);
+      payload.forEach(b => pushBits(b, 8));
+      pushBits(0, Math.min(4, info.data * 8 - bits.length));
+      while (bits.length % 8 !== 0) bits.push(0);
+      const cw = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0; for (let k = 0; k < 8; k++) b = (b << 1) | bits[i + k]; cw.push(b);
+      }
+      const pads = [0xec, 0x11]; let p = 0;
+      while (cw.length < info.data) cw.push(pads[p++ % 2]);
+      return { info, stream: cw.concat(rsEncode(cw, info.ec)) };
+    }
+    function buildMatrix(text) {
+      const { info, stream } = encodeBytes(text);
+      const N = info.size;
+      const grid = Array.from({ length: N }, () => new Array(N).fill(null));
+      const res = Array.from({ length: N }, () => new Array(N).fill(false));
+      const setM = (r, c, v, lock) => { if (r >= 0 && r < N && c >= 0 && c < N) { grid[r][c] = v ? 1 : 0; if (lock) res[r][c] = true; } };
+      const addFinder = (r, c) => {
+        for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+          const in7 = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          const core = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          setM(r + dr, c + dc, in7 && (border || core), true);
+        }
+      };
+      addFinder(0, 0); addFinder(0, N - 7); addFinder(N - 7, 0);
+      if (info.align.length) {
+        for (const r of info.align) for (const c of info.align) {
+          if (res[r][c]) continue;
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setM(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1, true);
+        }
+      }
+      for (let i = 8; i < N - 8; i++) { setM(6, i, i % 2 === 0, true); setM(i, 6, i % 2 === 0, true); }
+      for (let i = 0; i < 9; i++) { if (!res[8][i]) setM(8, i, 0, true); if (!res[i][8]) setM(i, 8, 0, true); }
+      for (let i = 0; i < 8; i++) { setM(8, N - 1 - i, 0, true); setM(N - 1 - i, 8, 0, true); }
+      setM(N - 8, 8, 1, true);
+      const allBits = [];
+      stream.forEach(b => { for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1); });
+      let bi = 0, up = true;
+      for (let col = N - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < N; step++) {
+          const row = up ? (N - 1 - step) : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (!res[row][c]) {
+              const raw = bi < allBits.length ? allBits[bi++] : 0;
+              grid[row][c] = ((row + c) % 2 === 0) ? (raw ^ 1) : raw;
+            }
+          }
+        }
+        up = !up;
+      }
+      const fmt = [1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
+      for (let i = 0; i < 6; i++) grid[8][i] = fmt[i];
+      grid[8][7] = fmt[6]; grid[8][8] = fmt[7]; grid[7][8] = fmt[8];
+      for (let i = 0; i < 6; i++) grid[5 - i][8] = fmt[9 + i];
+      for (let i = 0; i < 8; i++) grid[N - 1 - i][8] = fmt[i];
+      for (let i = 0; i < 7; i++) grid[8][N - 7 + i] = fmt[8 + i];
+      return grid;
+    }
+    function toSVG(text, px) {
+      const m = buildMatrix(text), n = m.length, pad = 2, dim = n + pad * 2;
+      let rects = '';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m[r][c] === 1) rects += '<rect x="' + (c + pad) + '" y="' + (r + pad) + '" width="1" height="1" fill="#0f172a"/>';
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + dim + ' ' + dim + '" width="' + px + '" height="' + px + '" shape-rendering="crispEdges"><rect width="' + dim + '" height="' + dim + '" fill="#ffffff"/>' + rects + '</svg>';
+    }
+    return { toSVG: toSVG };
+  })();
+
+  /* =========================================================
+     2. INITIAL DATA & SAFE STORAGE
+  ========================================================= */
+  const INITIAL_MENU = [
+    { id: 'mosambi', name: 'Mosambi Juice', desc: '100% fresh sweet lime extracted on order', variants: [
+      { size: '180 ml', price: 30 }, { size: '250 ml', price: 40 }, { size: '300 ml', price: 50 }, { size: '330 ml', price: 60 }
+    ]},
+    { id: 'pineapple', name: 'Pineapple Juice', desc: 'Chilled tropical pineapple juice', variants: [
+      { size: '180 ml', price: 30 }, { size: '250 ml', price: 40 }, { size: '300 ml', price: 50 }, { size: '330 ml', price: 60 }
+    ]},
+    { id: 'mixfruit', name: 'Mix Fruit Juice', desc: 'Rich blend of seasonal fresh fruits', variants: [
+      { size: '180 ml', price: 30 }, { size: '250 ml', price: 40 }, { size: '300 ml', price: 50 }, { size: '330 ml', price: 60 }
+    ]},
+    { id: 'mixveg', name: 'Mix Vegetable Juice', desc: 'Healthy beetroot, carrot, amla & greens', variants: [
+      { size: '180 ml', price: 30 }, { size: '250 ml', price: 40 }, { size: '300 ml', price: 50 }, { size: '330 ml', price: 60 }
+    ]},
+    { id: 'anar', name: 'Anar (Pomegranate) Juice', desc: 'Pure ruby pomegranate seeds cold-pressed', variants: [
+      { size: '180 ml', price: 40 }, { size: '250 ml', price: 50 }, { size: '300 ml', price: 60 }, { size: '330 ml', price: 70 }
+    ]},
+    { id: 'ganna', name: 'Ganne ka Juice (Sugarcane)', desc: 'Fresh sugarcane with ginger, mint & lemon', variants: [
+      { size: 'Small Glass', price: 10 }, { size: 'Medium Glass', price: 20 }, { size: 'Large Glass', price: 30 }, { size: 'Jumbo Glass', price: 40 }
+    ]}
+  ];
+
+  const DEFAULT_AREAS_15KM = [
+    'Bhabha Nagar Gate (0.1 km)',
+    'Sanigawa Road (0.4 km)',
+    'Mangla Vihar 2 (0.7 km)',
+    'Daheli Sujanpur (1.1 km)',
+    'Sujanpur Crossing (1.3 km)',
+    'Koyla Nagar (1.4 km)',
+    'PAC Mode (1.5 km)'
+  ];
+
+  function readStorage(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  const app = {
+    activePanel: 'customer',
+    portalRole: 'kitchen',
+    verifiedWorkerObj: null,
+    loggedSession: null,
+    ownerSub: 'orders',
+    ownerOrderFilter: 'ALL',
+    menu: readStorage('dj_v7_menu', readStorage('dj_v6_menu', INITIAL_MENU)),
+    orders: readStorage('dj_v7_orders', readStorage('dj_v6_orders', [])),
+    alerts: readStorage('dj_v7_alerts', readStorage('dj_v6_alerts', [])),
+    staffAccounts: readStorage('dj_v7_staff', readStorage('dj_v6_staff', [])),
+    settings: readStorage('dj_v7_settings', {
+      shopLat: 26.3992,
+      shopLng: 80.3865,
+      radiusKm: 1.5,
+      minOrder: 60,
+      delFee: 0,
+      localAreas: DEFAULT_AREAS_15KM,
+      firebaseUrl: '',
+      smsKey: '',
+      ownerPin: '@DJK'
+    }),
+    cart: {},
+    orderMode: 'Dine-In',
+    table: 'Table 1',
+    payMethod: 'CASH',
+    custGps: null,
+    distKm: null,
+    verifiedAreaLabel: '',
+    geoEligible: false
+  };
+
+  function persistLocal() {
+    try {
+      localStorage.setItem('dj_v7_menu', JSON.stringify(app.menu));
+      localStorage.setItem('dj_v7_orders', JSON.stringify(app.orders));
+      localStorage.setItem('dj_v7_alerts', JSON.stringify(app.alerts));
+      localStorage.setItem('dj_v7_staff', JSON.stringify(app.staffAccounts));
+      localStorage.setItem('dj_v7_settings', JSON.stringify(app.settings));
+    } catch (e) {}
+  }
+
+  async function pushCloud() {
+    const url = (app.settings.firebaseUrl || '').trim().replace(/\/$/, '');
+    if (!url) return;
+    try {
+      await fetch(url + '/delhijuice_v7.json', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          orders: app.orders,
+          alerts: app.alerts,
+          menu: app.menu,
+          staffAccounts: app.staffAccounts
+        })
+      });
+    } catch (e) {}
+  }
+
+  async function pullCloud() {
+    const url = (app.settings.firebaseUrl || '').trim().replace(/\/$/, '');
+    if (!url) return;
+    try {
+      const res = await fetch(url + '/delhijuice_v7.json');
+      const data = await res.json();
+      if (data) {
+        if (Array.isArray(data.orders)) app.orders = data.orders;
+        if (Array.isArray(data.alerts)) app.alerts = data.alerts;
+        if (Array.isArray(data.menu)) app.menu = data.menu;
+        if (Array.isArray(data.staffAccounts)) app.staffAccounts = data.staffAccounts;
+        persistLocal();
+      }
+    } catch (e) {}
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toastEl');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(window._djToastTimer);
+    window._djToastTimer = setTimeout(function() { el.classList.add('hidden'); }, 2800);
+  }
+
+  function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('hidden');
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  }
+
+  /* =========================================================
+     3. PANEL NAVIGATION & PARTNER JOIN LOGIN
+  ========================================================= */
+  function switchPanel(panelName) {
+    app.activePanel = panelName;
+    document.getElementById('panelCustomer').classList.toggle('hidden', panelName !== 'customer');
+    document.getElementById('panelOwner').classList.toggle('hidden', panelName !== 'owner');
+    document.getElementById('panelKitchen').classList.toggle('hidden', panelName !== 'kitchen');
+    document.getElementById('panelDelivery').classList.toggle('hidden', panelName !== 'delivery');
+
+    const badge = document.getElementById('activeContextBadge');
+    if (panelName === 'customer') {
+      badge.textContent = app.orderMode === 'Dine-In' ? app.table : (app.orderMode === 'Counter' ? 'Counter' : '1.5km Delivery');
+      refreshCartBar();
+    } else {
+      document.getElementById('floatingCartBar').classList.add('hidden');
+      if (panelName === 'owner') {
+        badge.textContent = 'Owner Center';
+        switchOwnerSub(app.ownerSub || 'orders');
+      } else if (panelName === 'kitchen') {
+        badge.textContent = 'Order Prepare';
+        renderKitchenView();
+      } else if (panelName === 'delivery') {
+        badge.textContent = 'Delivery Partner';
+        renderDeliveryView();
+      }
+    }
+  }
+
+  function logoutToCustomer() {
+    app.loggedSession = null;
+    app.verifiedWorkerObj = null;
+    switchPanel('customer');
+    showToast('Logged out safely.');
+  }
+
+  function openStaffPortalModal(defaultRole) {
+    selectPortalRole(defaultRole || 'kitchen');
+    openModal('staffPortalModal');
+  }
+
+  function selectPortalRole(role) {
+    app.portalRole = role;
+    app.verifiedWorkerObj = null;
+
+    document.getElementById('pRoleKitchenBtn').classList.toggle('active', role === 'kitchen');
+    document.getElementById('pRoleDeliveryBtn').classList.toggle('active', role === 'delivery');
+    document.getElementById('pRoleOwnerBtn').classList.toggle('active', role === 'owner');
+
+    document.getElementById('ownerLoginForm').classList.toggle('hidden', role !== 'owner');
+    document.getElementById('workerLoginForm').classList.toggle('hidden', role === 'owner');
+    document.getElementById('portalLoginError').classList.add('hidden');
+
+    if (role === 'kitchen') {
+      document.getElementById('workerIdFieldLabel').textContent = 'Assigned Order Prepare Worker ID *';
+      document.getElementById('inpLoginStaffId').placeholder = 'Enter your Unique Worker ID';
+    } else if (role === 'delivery') {
+      document.getElementById('workerIdFieldLabel').textContent = 'Assigned Delivery Partner ID *';
+      document.getElementById('inpLoginStaffId').placeholder = 'Enter your Unique Delivery ID';
+    }
+
+    document.getElementById('inpLoginStaffId').value = '';
+    document.getElementById('inpOwnerMasterPin').value = '';
+    resetWorkerLoginSteps();
+  }
+
+  function resetWorkerLoginSteps() {
+    app.verifiedWorkerObj = null;
+    document.getElementById('workerExistingPassBox').classList.add('hidden');
+    document.getElementById('workerFirstSetupBox').classList.add('hidden');
+    document.getElementById('inpExistingStaffPass').value = '';
+    document.getElementById('inpNewWorkerPass1').value = '';
+    document.getElementById('inpNewWorkerPass2').value = '';
+  }
+
+  function showPortalError(msg) {
+    const err = document.getElementById('portalLoginError');
+    err.textContent = msg;
+    err.classList.remove('hidden');
+  }
+
+  function loginOwner() {
+    document.getElementById('portalLoginError').classList.add('hidden');
+    const enteredPin = document.getElementById('inpOwnerMasterPin').value.trim();
+    if (!enteredPin) {
+      showPortalError('Please enter your Owner Security PIN.');
+      return;
+    }
+    if (enteredPin === String(app.settings.ownerPin)) {
+      document.getElementById('inpOwnerMasterPin').value = '';
+      app.loggedSession = { role: 'owner', id: 'OWNER', name: 'Restaurant Owner' };
+      closeModal('staffPortalModal');
+      switchPanel('owner');
+      showToast('Welcome, Restaurant Owner!');
+    } else {
+      showPortalError('Invalid Owner PIN.');
+    }
+  }
+
+  function verifyWorkerUniqueId() {
+    document.getElementById('portalLoginError').classList.add('hidden');
+    resetWorkerLoginSteps();
+
+    const rawId = document.getElementById('inpLoginStaffId').value.trim().toUpperCase();
+    if (!rawId) {
+      showPortalError('Please enter your assigned Unique ID.');
+      return;
+    }
+
+    const account = app.staffAccounts.find(function(a) {
+      return a.id.toUpperCase() === rawId && a.role === app.portalRole;
+    });
+
+    if (!account) {
+      showPortalError('Invalid Unique ID for this role. Ask the Owner to generate your ID.');
+      return;
+    }
+    if (!account.active) {
+      showPortalError('This Unique ID has been disabled by the Owner.');
+      return;
+    }
+
+    app.verifiedWorkerObj = account;
+    if (account.password && account.password.length >= 4) {
+      document.getElementById('workerWelcomeBanner').textContent = 'Welcome ' + account.name + ' (' + account.id + '). Enter your personal password.';
+      document.getElementById('workerExistingPassBox').classList.remove('hidden');
+      document.getElementById('inpExistingStaffPass').focus();
+    } else {
+      document.getElementById('workerSetupBanner').textContent = 'Welcome ' + account.name + ' (' + account.id + ')! First-time login: create your own personal password.';
+      document.getElementById('workerFirstSetupBox').classList.remove('hidden');
+      document.getElementById('inpNewWorkerPass1').focus();
+    }
+  }
+
+  function loginWithExistingWorkerPassword() {
+    document.getElementById('portalLoginError').classList.add('hidden');
+    const acc = app.verifiedWorkerObj;
+    if (!acc) {
+      showPortalError('Please verify your Unique ID first.');
+      return;
+    }
+    const pass = document.getElementById('inpExistingStaffPass').value;
+    if (pass === acc.password) {
+      app.loggedSession = { role: acc.role, id: acc.id, name: acc.name, phone: acc.phone || '9415706512' };
+      closeModal('staffPortalModal');
+      switchPanel(acc.role);
+      showToast('Logged in as ' + acc.name);
+    } else {
+      showPortalError('Incorrect personal password.');
+    }
+  }
+
+  async function completeFirstTimeWorkerSetup() {
+    document.getElementById('portalLoginError').classList.add('hidden');
+    const acc = app.verifiedWorkerObj;
+    if (!acc) {
+      showPortalError('Please verify your Unique ID first.');
+      return;
+    }
+    const p1 = document.getElementById('inpNewWorkerPass1').value.trim();
+    const p2 = document.getElementById('inpNewWorkerPass2').value.trim();
+    if (p1.length < 4) {
+      showPortalError('Personal password must be at least 4 characters.');
+      return;
+    }
+    if (p1 !== p2) {
+      showPortalError('Passwords do not match. Please re-enter.');
+      return;
+    }
+
+    acc.password = p1;
+    persistLocal();
+    await pushCloud();
+
+    app.loggedSession = { role: acc.role, id: acc.id, name: acc.name, phone: acc.phone || '9415706512' };
+    closeModal('staffPortalModal');
+    switchPanel(acc.role);
+    showToast('Personal password saved! Welcome ' + acc.name);
+  }
+
+  /* =========================================================
+     4. CUSTOMER MENU, TABLE SELECTOR & 1.5 KM DELIVERY CHECK
+  ========================================================= */
+  function setOrderMode(mode) {
+    app.orderMode = mode;
+    document.getElementById('modeDineBtn').classList.toggle('active', mode === 'Dine-In');
+    document.getElementById('modeCounterBtn').classList.toggle('active', mode === 'Counter');
+    document.getElementById('modeDeliveryBtn').classList.toggle('active', mode === 'Delivery');
+
+    document.getElementById('dineTableCard').classList.toggle('hidden', mode !== 'Dine-In');
+    document.getElementById('deliveryGeoCard').classList.toggle('hidden', mode !== 'Delivery');
+
+    const badge = document.getElementById('activeContextBadge');
+    if (mode === 'Dine-In') badge.textContent = app.table;
+    else if (mode === 'Counter') badge.textContent = 'Counter Pickup';
+    else badge.textContent = '1.5km Delivery';
+  }
+
+  function renderCustomerMenu() {
+    const container = document.getElementById('customerMenuContainer');
+    container.innerHTML = app.menu.map(function(item) {
+      const variantsHtml = item.variants.map(function(v, idx) {
+        const key = item.id + '_' + idx;
+        const qty = app.cart[key] ? app.cart[key].qty : 0;
+        if (qty > 0) {
+          return '<div class="var-tile selected">' +
+            '<div><div class="var-size">' + v.size + '</div><div class="var-price">₹' + v.price + '</div></div>' +
+            '<div class="qty-box">' +
+              '<button type="button" data-action="cart-dec" data-id="' + item.id + '" data-idx="' + idx + '">-</button>' +
+              '<span>' + qty + '</span>' +
+              '<button type="button" data-action="cart-inc" data-id="' + item.id + '" data-idx="' + idx + '">+</button>' +
+            '</div>' +
+          '</div>';
+        }
+        return '<div class="var-tile" data-action="cart-inc" data-id="' + item.id + '" data-idx="' + idx + '">' +
+          '<div><div class="var-size">' + v.size + '</div><div class="var-price">₹' + v.price + '</div></div>' +
+          '<span class="add-pill">+ Add</span>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="card">' +
+        '<div class="menu-head">' +
+          '<div><div class="menu-name">' + item.name + '</div><div class="menu-desc">' + item.desc + '</div></div>' +
+          '<span class="fresh-tag">100% FRESH</span>' +
+        '</div>' +
+        '<div class="variant-grid">' + variantsHtml + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function modifyCartItem(itemId, vIdx, delta) {
+    const item = app.menu.find(function(m) { return m.id === itemId; });
+    if (!item) return;
+    const v = item.variants[vIdx];
+    const key = itemId + '_' + vIdx;
+    if (!app.cart[key]) {
+      app.cart[key] = { key: key, name: item.name, size: v.size, price: v.price, qty: 0 };
+    }
+    app.cart[key].qty += delta;
+    if (app.cart[key].qty <= 0) delete app.cart[key];
+    renderCustomerMenu();
+    refreshCartBar();
+  }
+
+  function calculateCartTotals() {
+    const items = Object.values(app.cart);
+    const count = items.reduce(function(sum, i) { return sum + i.qty; }, 0);
+    const subtotal = items.reduce(function(sum, i) { return sum + i.qty * i.price; }, 0);
+    const delFee = (app.orderMode === 'Delivery' && subtotal > 0) ? Number(app.settings.delFee || 0) : 0;
+    return { items: items, count: count, subtotal: subtotal, delFee: delFee, total: subtotal + delFee };
+  }
+
+  function refreshCartBar() {
+    const totals = calculateCartTotals();
+    const bar = document.getElementById('floatingCartBar');
+    if (totals.count === 0 || app.activePanel !== 'customer') {
+      bar.classList.add('hidden');
+    } else {
+      bar.classList.remove('hidden');
+      document.getElementById('cartItemsSummary').textContent = totals.count + (totals.count === 1 ? ' Item Selected' : ' Items Selected');
+      document.getElementById('cartAmountSummary').textContent = '₹' + totals.total;
+    }
+  }
+
+  function calcDistanceKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function verifyCustomerGps() {
+    const msgBox = document.getElementById('geoMessageBox');
+    const badge = document.getElementById('geoBadge');
+    if (!navigator.geolocation) {
+      msgBox.innerHTML = '<div class="banner banner-err">GPS not supported on this browser. Please select your area from Option 2 above.</div>';
+      return;
+    }
+    msgBox.innerHTML = '<div class="banner banner-warn">📡 Checking distance from Bhabha Nagar Gate, Sanigawa Road...</div>';
+
+    function onGpsSuccess(pos) {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      const dist = calcDistanceKm(Number(app.settings.shopLat), Number(app.settings.shopLng), lat, lng);
+      const maxR = Number(app.settings.radiusKm || 1.5);
+      app.custGps = { lat: lat, lng: lng };
+      app.distKm = Number(dist.toFixed(2));
+      app.verifiedAreaLabel = 'GPS Verified (' + app.distKm + ' km)';
+      app.geoEligible = dist <= maxR;
+
+      if (app.geoEligible) {
+        badge.className = 'tag tag-green';
+        badge.textContent = app.distKm + ' km (Approved)';
+        msgBox.innerHTML = '<div class="banner banner-ok">✅ Verified! You are <b>' + app.distKm + ' km</b> from Delhi Juice (within ' + maxR + ' km limit).</div>';
+      } else {
+        badge.className = 'tag tag-red';
+        badge.textContent = app.distKm + ' km (Outside ' + maxR + 'km)';
+        msgBox.innerHTML = '<div class="banner banner-err">❌ You are <b>' + app.distKm + ' km</b> away. Delivery is only within <b>' + maxR + ' km</b> of Bhabha Nagar Gate, Sanigawa Road.</div>';
+      }
+    }
+
+    function onGpsFinalFail(err) {
+      let reason = 'Location unavailable or permission blocked.';
+      if (err && err.code === 1) reason = 'Location permission denied in browser.';
+      msgBox.innerHTML = '<div class="banner banner-warn">⚠️ ' + reason + ' Please use <b>Option 2: Select Your Area</b> above.</div>';
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      onGpsSuccess,
+      function() {
+        navigator.geolocation.getCurrentPosition(
+          onGpsSuccess,
+          onGpsFinalFail,
+          { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+        );
+      },
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+    );
+  }
+
+  function confirmManualArea() {
+    const sel = document.getElementById('manualAreaSelect');
+    const areaName = sel.value;
+    if (!areaName) return;
+    app.geoEligible = true;
+    app.distKm = 1.0;
+    app.verifiedAreaLabel = areaName;
+    const badge = document.getElementById('geoBadge');
+    badge.className = 'tag tag-green';
+    badge.textContent = '1.5km Area Confirmed';
+    document.getElementById('geoMessageBox').innerHTML = '<div class="banner banner-ok">✅ Delivery Area Confirmed: <b>' + areaName + '</b> (Within 1.5 km zone).</div>';
+    showToast('Delivery area confirmed!');
+  }
+
+  /* =========================================================
+     5. CHECKOUT & STRICT 12-DIGIT UPI UTR GATE
+  ========================================================= */
+  function openCheckoutModal() {
+    const totals = calculateCartTotals();
+    if (totals.items.length === 0) return;
+
+    document.getElementById('chkSummaryItems').innerHTML = totals.items.map(function(i) {
+      return '<div style="display:flex; justify-content:space-between; font-size:13px; padding:5px 0; border-bottom:1px solid #f1f5f9;">' +
+        '<span>' + i.name + ' (' + i.size + ') × ' + i.qty + '</span>' +
+        '<strong>₹' + (i.qty * i.price) + '</strong>' +
+      '</div>';
+    }).join('');
+
+    document.getElementById('chkTypeLabel').textContent = app.orderMode === 'Dine-In' ? ('Dine-In (' + app.table + ')') : app.orderMode;
+    document.getElementById('chkFeeLine').classList.toggle('hidden', app.orderMode !== 'Delivery');
+    document.getElementById('chkFeeAmount').textContent = '₹' + totals.delFee;
+    document.getElementById('chkTotalAmount').textContent = '₹' + totals.total;
+
+    const isDel = app.orderMode === 'Delivery';
+    document.getElementById('chkDeliveryFields').classList.toggle('hidden', !isDel);
+    if (isDel) {
+      const geoBanner = document.getElementById('chkGeoStatusBanner');
+      if (app.geoEligible) {
+        geoBanner.className = 'banner banner-ok';
+        geoBanner.textContent = '✅ Delivery Zone Approved: ' + app.verifiedAreaLabel;
+      } else {
+        geoBanner.className = 'banner banner-err';
+        geoBanner.textContent = '❌ Please verify your 1.5km GPS or Local Area on the menu screen first.';
+      }
+    }
+
+    const upiUri = 'upi://pay?pa=9415706512@mbk&pn=Delhi%20Juice&am=' + totals.total + '&cu=INR';
+    document.getElementById('upiPayableText').textContent = '₹' + totals.total;
+    document.getElementById('checkoutUpiQrSvg').innerHTML = OfflineQR.toSVG(upiUri, 146);
+    document.getElementById('checkoutUpiAppLink').href = upiUri;
+
+    document.getElementById('inpUpiUtr').value = '';
+    document.getElementById('chkUpiPaidConfirm').checked = false;
+    selectPaymentMode('CASH');
+    document.getElementById('checkoutErrorBanner').classList.add('hidden');
+    openModal('checkoutModal');
+  }
+
+  function selectPaymentMode(mode) {
+    app.payMethod = mode;
+    document.getElementById('btnPayCash').classList.toggle('active', mode === 'CASH');
+    document.getElementById('btnPayUpi').classList.toggle('active', mode === 'UPI');
+    document.getElementById('upiVerificationSection').classList.toggle('hidden', mode !== 'UPI');
+    evaluateOrderReadiness();
+  }
+
+  function evaluateOrderReadiness() {
+    const btn = document.getElementById('btnSubmitOrder');
+    if (app.payMethod === 'UPI') {
+      const utrClean = document.getElementById('inpUpiUtr').value.replace(/\D/g, '');
+      document.getElementById('inpUpiUtr').value = utrClean;
+      const checked = document.getElementById('chkUpiPaidConfirm').checked;
+      const valid = utrClean.length === 12 && checked;
+      btn.disabled = !valid;
+      btn.textContent = valid ? '✅ Submit UPI Order for Verification' : '🔒 Enter 12-Digit UTR & Confirm Payment';
+    } else {
+      btn.disabled = false;
+      btn.textContent = '✅ Confirm & Place Cash Order';
+    }
+  }
+
+  async function placeCustomerOrder() {
+    const errBox = document.getElementById('checkoutErrorBanner');
+    errBox.classList.add('hidden');
+
+    const name = document.getElementById('inpCustName').value.trim();
+    const phone = document.getElementById('inpCustPhone').value.replace(/\D/g, '');
+    const address = document.getElementById('inpCustAddress').value.trim();
+    const totals = calculateCartTotals();
+
+    if (!name) {
+      errBox.textContent = 'Please enter your name.';
+      errBox.classList.remove('hidden');
+      return;
+    }
+    if (phone.length !== 10) {
+      errBox.textContent = 'Please enter a valid 10-digit mobile number.';
+      errBox.classList.remove('hidden');
+      return;
+    }
+
+    if (app.orderMode === 'Delivery') {
+      if (totals.subtotal < Number(app.settings.minOrder)) {
+        errBox.textContent = 'Minimum order amount for 1.5km home delivery is ₹' + app.settings.minOrder + '.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!app.geoEligible) {
+        errBox.textContent = 'Delivery is only available within 1.5 km of Bhabha Nagar Gate, Sanigawa Road.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!address) {
+        errBox.textContent = 'Please enter your complete house/street address.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+    }
+
+    let utr = '';
+    if (app.payMethod === 'UPI') {
+      utr = document.getElementById('inpUpiUtr').value.replace(/\D/g, '');
+      if (utr.length !== 12 || !document.getElementById('chkUpiPaidConfirm').checked) {
+        errBox.textContent = 'Valid 12-digit UPI Transaction ID is required before placing order.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+    }
+
+    const orderId = 'DJ' + Math.floor(100 + Math.random() * 900);
+    const orderObj = {
+      id: orderId,
+      date: new Date().toLocaleDateString(),
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      mode: app.orderMode,
+      label: app.orderMode === 'Dine-In' ? app.table : app.orderMode,
+      name: name,
+      phone: phone,
+      address: app.orderMode === 'Delivery' ? address : '',
+      areaLabel: app.orderMode === 'Delivery' ? app.verifiedAreaLabel : '',
+      custGps: app.custGps,
+      distKm: app.distKm,
+      items: totals.items,
+      subtotal: totals.subtotal,
+      delFee: totals.delFee,
+      total: totals.total,
+      payMethod: app.payMethod,
+      utr: utr,
+      status: app.payMethod === 'UPI' ? 'Payment Verification Pending' : 'Confirmed',
+      cancelReason: '',
+      riderName: '',
+      riderPhone: '',
+      riderGps: null
+    };
+
+    app.orders.unshift(orderObj);
+    persistLocal();
+    await pushCloud();
+
+    app.cart = {};
+    renderCustomerMenu();
+    refreshCartBar();
+    closeModal('checkoutModal');
+
+    document.getElementById('trackQueryInput').value = orderId;
+    openTrackModal();
+    renderTrackerCard(orderObj, true);
+  }
+
+  /* =========================================================
+     6. LIVE TRACKING & CALL WAITER
+  ========================================================= */
+  function openTrackModal() {
+    openModal('trackModal');
+    const q = document.getElementById('trackQueryInput').value.trim();
+    if (q) {
+      runOrderSearch();
+    } else if (app.orders.length > 0) {
+      document.getElementById('trackQueryInput').value = app.orders[0].id;
+      renderTrackerCard(app.orders[0], false);
+    } else {
+      document.getElementById('trackOutputBox').innerHTML = '<p style="font-size:13px; color:var(--muted); text-align:center; padding:18px;">Enter your Order ID or 10-digit Mobile Number above to track live status.</p>';
+    }
+  }
+
+  function runOrderSearch() {
+    const q = document.getElementById('trackQueryInput').value.trim().toLowerCase();
+    if (!q) return;
+    const found = app.orders.find(function(o) {
+      return o.id.toLowerCase() === q || o.phone === q;
+    });
+    if (!found) {
+      document.getElementById('trackOutputBox').innerHTML = '<div class="banner banner-err">No order found with this ID or Mobile Number.</div>';
+      return;
+    }
+    renderTrackerCard(found, false);
+  }
+
+  function renderTrackerCard(o, justPlaced) {
+    if (o.status === 'Cancelled') {
+      document.getElementById('trackOutputBox').innerHTML =
+        '<div class="banner banner-err">❌ Order <b>#' + o.id + '</b> was CANCELLED.<br>Reason: ' + (o.cancelReason || 'Invalid or unverified UPI Transaction ID.') + '</div>';
+      return;
+    }
+
+    const steps = ['Confirmed', 'Preparing', 'Out for Delivery', 'Delivered'];
+    let activeStep = 0;
+    if (o.status === 'Preparing') activeStep = 1;
+    else if (o.status === 'Ready for Pickup' || o.status === 'Out for Delivery' || o.status === 'Near Customer') activeStep = 2;
+    else if (o.status === 'Delivered') activeStep = 3;
+
+    const stepperHtml = steps.map(function(st, idx) {
+      return '<div class="step-item ' + (idx <= activeStep ? 'done' : '') + '">' +
+        '<div class="step-circle">' + (idx <= activeStep ? '✓' : (idx + 1)) + '</div>' +
+        '<div>' + st + '</div>' +
+      '</div>';
+    }).join('');
+
+    let riderBlock = '';
+    if (o.mode === 'Delivery') {
+      let distText = 'Delivery partner will be assigned once juice is prepared.';
+      if (o.riderGps && o.custGps) {
+        const rem = calcDistanceKm(o.riderGps.lat, o.riderGps.lng, o.custGps.lat, o.custGps.lng);
+        const eta = Math.max(2, Math.round(rem * 4));
+        distText = '🛵 Rider is <b>' + (rem * 1000).toFixed(0) + ' meters (' + rem.toFixed(2) + ' km)</b> away • ETA ~' + eta + ' mins';
+      } else if (o.status === 'Near Customer') {
+        distText = '📍 Rider has reached near your address! Please keep phone handy.';
+      } else if (o.status === 'Out for Delivery') {
+        distText = '🛵 Rider is on the way from Bhabha Nagar Gate!';
+      }
+
+      riderBlock = '<div class="card" style="background:#eff6ff; border-color:#bfdbfe; margin-top:10px;">' +
+        '<div style="font-size:13px; font-weight:800; color:#1e3a8a; margin-bottom:4px;">🛵 Live Delivery Partner Tracking</div>' +
+        '<div style="font-size:12px; color:#1e40af;">' + distText + '</div>' +
+        (o.riderName ? '<div style="font-size:12px; margin-top:6px;">Partner: <b>' + o.riderName + '</b> (' + o.riderPhone + ') <a href="tel:' + o.riderPhone + '" style="margin-left:6px; font-weight:800;">📞 Call</a></div>' : '') +
+        (o.riderGps ? '<div style="margin-top:6px;"><a target="_blank" rel="noopener" href="https://maps.google.com/?q=' + o.riderGps.lat + ',' + o.riderGps.lng + '" class="tag tag-blue" style="text-decoration:none;">🗺️ View Rider Live Map</a></div>' : '') +
+      '</div>';
+    }
+
+    const itemsStr = o.items.map(function(i) { return i.name + ' (' + i.size + ') x' + i.qty; }).join(', ');
+    const waMsg = encodeURIComponent('*Delhi Juice Order #' + o.id + '*\nName: ' + o.name + ' (' + o.phone + ')\nMode: ' + o.label + '\nItems: ' + itemsStr + '\nTotal: ₹' + o.total + ' (' + o.payMethod + (o.utr ? ' UTR:' + o.utr : '') + ')');
+    const smsBody = encodeURIComponent('Delhi Juice Order #' + o.id + ': Rs.' + o.total + ' (' + o.status + ').');
+
+    document.getElementById('trackOutputBox').innerHTML =
+      (justPlaced ? '<div class="banner banner-ok">🎉 Order <b>#' + o.id + '</b> submitted! Status: <b>' + o.status + '</b></div>' : '') +
+      '<div class="card">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+          '<strong>Order #' + o.id + '</strong>' +
+          '<span class="tag ' + (o.status === 'Payment Verification Pending' ? 'tag-amber' : 'tag-green') + '">' + o.status + '</span>' +
+        '</div>' +
+        '<div style="font-size:12px; color:var(--muted); margin-top:3px;">' + o.name + ' • ' + o.label + ' • ₹' + o.total + ' (' + o.payMethod + ')</div>' +
+        '<div class="stepper">' + stepperHtml + '</div>' +
+        riderBlock +
+        '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">' +
+          '<a href="sms:' + o.phone + '?body=' + smsBody + '" class="btn btn-outline">📩 SMS Receipt</a>' +
+          '<a target="_blank" rel="noopener" href="https://wa.me/919415706512?text=' + waMsg + '" class="btn btn-emerald">📲 Shop WhatsApp</a>' +
+        '</div>' +
+      '</div>';
+  }
+
+  async function triggerCallWaiter() {
+    const label = app.orderMode === 'Dine-In' ? app.table : app.orderMode;
+    app.alerts.unshift({
+      id: Date.now(),
+      label: label,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    });
+    persistLocal();
+    await pushCloud();
+    showToast('🔔 Waiter notified for ' + label + '!');
+  }
+
+  /* =========================================================
+     7. OWNER PANEL: ORDERS, STAFF IDS, 1.5KM SETTINGS, RATES, QRS
+  ========================================================= */
+  function switchOwnerSub(sub) {
+    app.ownerSub = sub;
+    ['Orders', 'Ids', 'Shop', 'Prices', 'Qrs'].forEach(function(name) {
+      const lower = name.toLowerCase();
+      document.getElementById('oSub' + name).classList.toggle('hidden', lower !== sub);
+      document.getElementById('oSub' + name + 'Btn').classList.toggle('active', lower === sub);
+    });
+
+    if (sub === 'orders') renderOwnerOrders();
+    if (sub === 'ids') { previewNewStaffId(); renderStaffAccountLists(); }
+    if (sub === 'shop') loadShopSettingsForm();
+    if (sub === 'prices') renderOwnerPriceEditor();
+    if (sub === 'qrs') renderOwnerQrStandees();
+  }
+
+  function renderOwnerOrders() {
+    document.getElementById('ownerWaiterAlerts').innerHTML = app.alerts.map(function(a) {
+      return '<div class="banner banner-warn" style="display:flex; justify-content:space-between; align-items:center;">' +
+        '<span>🔔 Waiter requested at <b>' + a.label + '</b> (' + a.time + ')</span>' +
+        '<button type="button" class="btn btn-outline" style="padding:5px 10px;" data-action="dismiss-alert" data-alert-id="' + a.id + '">Done</button>' +
+      '</div>';
+    }).join('');
+
+    const today = new Date().toLocaleDateString();
+    const todaySales = app.orders.filter(function(o) {
+      return o.date === today && o.status !== 'Cancelled';
+    }).reduce(function(sum, o) { return sum + Number(o.total); }, 0);
+
+    const activeCount = app.orders.filter(function(o) {
+      return o.status !== 'Delivered' && o.status !== 'Cancelled';
+    }).length;
+
+    const upiPending = app.orders.filter(function(o) {
+      return o.status === 'Payment Verification Pending';
+    }).length;
+
+    document.getElementById('ownerSalesToday').textContent = '₹' + todaySales;
+    document.getElementById('ownerActiveCount').textContent = activeCount;
+    document.getElementById('ownerUpiPendingCount').textContent = upiPending;
+
+    const filtered = app.orders.filter(function(o) {
+      if (app.ownerOrderFilter === 'VERIFY') return o.status === 'Payment Verification Pending';
+      if (app.ownerOrderFilter === 'PREP') return o.status === 'Confirmed' || o.status === 'Preparing';
+      if (app.ownerOrderFilter === 'DONE') return o.status === 'Delivered';
+      if (app.ownerOrderFilter === 'CANCELLED') return o.status === 'Cancelled';
+      return true;
+    });
+
+    const listEl = document.getElementById('ownerOrdersList');
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">No orders in this category.</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(function(o) {
+      const itemsHtml = o.items.map(function(i) {
+        return '<div>• ' + i.name + ' (' + i.size + ') × ' + i.qty + ' = ₹' + (i.qty * i.price) + '</div>';
+      }).join('');
+
+      let actionsHtml = '';
+      if (o.status === 'Payment Verification Pending') {
+        actionsHtml =
+          '<div class="banner banner-warn" style="margin:6px 0;">Verify 12-Digit UPI UTR: <b>' + o.utr + '</b></div>' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-emerald" data-action="ord-status" data-status="Preparing" data-id="' + o.id + '">✅ Confirm UTR &amp; Start</button>' +
+            '<button type="button" class="btn btn-red" data-action="ord-cancel" data-id="' + o.id + '">❌ Wrong UTR (Cancel)</button>' +
+          '</div>';
+      } else if (o.status !== 'Cancelled' && o.status !== 'Delivered') {
+        actionsHtml =
+          '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
+            '<button type="button" class="btn btn-outline" data-action="ord-status" data-status="Preparing" data-id="' + o.id + '">🥤 Preparing</button>' +
+            (o.mode === 'Delivery'
+              ? '<button type="button" class="btn btn-blue" data-action="ord-status" data-status="Out for Delivery" data-id="' + o.id + '">🛵 Out for Delivery</button>'
+              : '<button type="button" class="btn btn-blue" data-action="ord-status" data-status="Ready for Pickup" data-id="' + o.id + '">🛎️ Ready</button>') +
+            '<button type="button" class="btn btn-emerald" data-action="ord-status" data-status="Delivered" data-id="' + o.id + '">✅ Delivered</button>' +
+          '</div>';
+      }
+
+      return '<div class="card">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+          '<strong>#' + o.id + ' • ' + o.label + '</strong>' +
+          '<span class="tag ' + (o.status === 'Delivered' ? 'tag-green' : (o.status === 'Cancelled' ? 'tag-red' : 'tag-amber')) + '">' + o.status + '</span>' +
+        '</div>' +
+        '<div style="font-size:12px; color:var(--muted); margin:3px 0;">' + o.name + ' (<a href="tel:' + o.phone + '">' + o.phone + '</a>) • ' + o.time + '</div>' +
+        (o.address ? '<div style="font-size:12px; background:#f1f5f9; padding:6px 8px; border-radius:8px; margin:5px 0;">📍 ' + o.address + ' (' + o.areaLabel + ')</div>' : '') +
+        '<div style="font-size:13px; margin:6px 0;">' + itemsHtml + '</div>' +
+        '<div style="font-size:13px; font-weight:800;">Total: ₹' + o.total + ' • ' + o.payMethod + (o.utr ? ' (UTR: ' + o.utr + ')' : '') + '</div>' +
+        actionsHtml +
+      '</div>';
+    }).join('');
+  }
+
+  async function updateOrderStatus(orderId, newStatus) {
+    const o = app.orders.find(function(x) { return x.id === orderId; });
+    if (!o) return;
+    o.status = newStatus;
+    if (newStatus === 'Out for Delivery' && !o.riderName && app.loggedSession && app.loggedSession.role === 'delivery') {
+      o.riderName = app.loggedSession.name;
+      o.riderPhone = app.loggedSession.phone || '9415706512';
+    }
+    persistLocal();
+    await pushCloud();
+    if (app.activePanel === 'owner') renderOwnerOrders();
+    if (app.activePanel === 'kitchen') renderKitchenView();
+    if (app.activePanel === 'delivery') renderDeliveryView();
+    showToast('Order #' + orderId + ' -> ' + newStatus);
+  }
+
+  async function cancelInvalidUtrOrder(orderId) {
+    const o = app.orders.find(function(x) { return x.id === orderId; });
+    if (!o) return;
+    o.status = 'Cancelled';
+    o.cancelReason = 'Invalid or unverified 12-digit UPI Transaction ID (' + o.utr + ').';
+    persistLocal();
+    await pushCloud();
+    if (app.activePanel === 'owner') renderOwnerOrders();
+    if (app.activePanel === 'kitchen') renderKitchenView();
+    showToast('Order #' + orderId + ' cancelled due to wrong UTR.');
+  }
+
+  /* Staff Unique ID Management */
+  function previewNewStaffId() {
+    const role = document.getElementById('newStaffRole').value;
+    const prefix = role === 'kitchen' ? 'DJ-K' : 'DJ-R';
+    let candidate = '';
+    do {
+      candidate = prefix + Math.floor(100 + Math.random() * 900);
+    } while (app.staffAccounts.some(function(a) { return a.id === candidate; }));
+    document.getElementById('newStaffUniqueId').value = candidate;
+  }
+
+  async function createNewStaffAccount() {
+    const role = document.getElementById('newStaffRole').value;
+    const name = document.getElementById('newStaffName').value.trim();
+    const phone = document.getElementById('newStaffPhone').value.replace(/\D/g, '');
+    const customId = document.getElementById('newStaffUniqueId').value.trim().toUpperCase();
+
+    if (!name) {
+      showToast('Please enter staff member name.');
+      return;
+    }
+    if (!customId || customId.length < 4) {
+      showToast('Please enter a valid Unique ID.');
+      return;
+    }
+    if (app.staffAccounts.some(function(a) { return a.id === customId; })) {
+      showToast('This Unique ID already exists!');
+      return;
+    }
+
+    app.staffAccounts.unshift({
+      id: customId,
+      role: role,
+      name: name,
+      phone: phone,
+      password: '',
+      active: true,
+      createdAt: new Date().toLocaleDateString()
+    });
+
+    persistLocal();
+    await pushCloud();
+
+    document.getElementById('newStaffName').value = '';
+    document.getElementById('newStaffPhone').value = '';
+    previewNewStaffId();
+    renderStaffAccountLists();
+    showToast('Unique ID ' + customId + ' created!');
+  }
+
+  function renderStaffAccountLists() {
+    const kitchenAccs = app.staffAccounts.filter(function(a) { return a.role === 'kitchen'; });
+    const deliveryAccs = app.staffAccounts.filter(function(a) { return a.role === 'delivery'; });
+
+    document.getElementById('ownerKitchenAccountsList').innerHTML = renderAccountRows(kitchenAccs, 'No Order Prepare Worker IDs created yet.');
+    document.getElementById('ownerDeliveryAccountsList').innerHTML = renderAccountRows(deliveryAccs, 'No Delivery Partner IDs created yet.');
+  }
+
+  function renderAccountRows(list, emptyMsg) {
+    if (list.length === 0) {
+      return '<div style="font-size:12px; color:var(--muted); padding:6px 0;">' + emptyMsg + '</div>';
+    }
+    return list.map(function(acc) {
+      const passBadge = acc.password
+        ? '<span class="tag tag-green">Personal Password Set</span>'
+        : '<span class="tag tag-amber">Awaiting First Login</span>';
+      const statusBadge = acc.active
+        ? '<span class="tag tag-blue">Active</span>'
+        : '<span class="tag tag-red">Disabled</span>';
+
+      return '<div class="staff-id-row">' +
+        '<div>' +
+          '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">' +
+            '<span class="id-code-badge">' + acc.id + '</span>' +
+            '<strong>' + acc.name + '</strong>' +
+            statusBadge +
+          '</div>' +
+          '<div style="font-size:11px; color:var(--muted); margin-top:4px;">' +
+            (acc.phone ? '📞 ' + acc.phone + ' • ' : '') + passBadge +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex; gap:5px; flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-outline" style="padding:5px 8px; font-size:11px;" data-action="staff-reset" data-id="' + acc.id + '">Reset Pass</button>' +
+          '<button type="button" class="btn btn-outline" style="padding:5px 8px; font-size:11px;" data-action="staff-toggle" data-id="' + acc.id + '">' + (acc.active ? 'Disable' : 'Enable') + '</button>' +
+          '<button type="button" class="btn btn-red" style="padding:5px 8px; font-size:11px;" data-action="staff-del" data-id="' + acc.id + '">Delete</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function loadShopSettingsForm() {
+    document.getElementById('cfgShopLat').value = app.settings.shopLat;
+    document.getElementById('cfgShopLng').value = app.settings.shopLng;
+    document.getElementById('cfgRadiusKm').value = app.settings.radiusKm;
+    document.getElementById('cfgMinOrder').value = app.settings.minOrder;
+    document.getElementById('cfgDelFee').value = app.settings.delFee;
+    document.getElementById('cfgLocalAreas').value = (app.settings.localAreas || DEFAULT_AREAS_15KM).join(', ');
+    document.getElementById('cfgOwnerPin').value = '';
+    document.getElementById('cfgFirebaseUrl').value = app.settings.firebaseUrl || '';
+    document.getElementById('cfgSmsKey').value = app.settings.smsKey || '';
+  }
+
+  function captureShopGps() {
+    if (!navigator.geolocation) {
+      showToast('GPS not supported on this device.');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function(pos) {
+      document.getElementById('cfgShopLat').value = pos.coords.latitude.toFixed(6);
+      document.getElementById('cfgShopLng').value = pos.coords.longitude.toFixed(6);
+      showToast('Current shop GPS captured! Tap Save Settings.');
+    }, function() {
+      showToast('Please enable GPS permission.');
+    }, { enableHighAccuracy: true });
+  }
+
+  async function saveAllShopSettings() {
+    app.settings.shopLat = Number(document.getElementById('cfgShopLat').value) || 26.3992;
+    app.settings.shopLng = Number(document.getElementById('cfgShopLng').value) || 80.3865;
+    app.settings.radiusKm = Number(document.getElementById('cfgRadiusKm').value) || 1.5;
+    app.settings.minOrder = Number(document.getElementById('cfgMinOrder').value) || 60;
+    app.settings.delFee = Number(document.getElementById('cfgDelFee').value) || 0;
+
+    const rawAreas = document.getElementById('cfgLocalAreas').value.split(',').map(function(s) { return s.trim(); }).filter(Boolean);
+    if (rawAreas.length > 0) app.settings.localAreas = rawAreas;
+
+    const newPin = document.getElementById('cfgOwnerPin').value.trim();
+    if (newPin.length >= 3) {
+      app.settings.ownerPin = newPin;
+    }
+
+    app.settings.firebaseUrl = document.getElementById('cfgFirebaseUrl').value.trim();
+    app.settings.smsKey = document.getElementById('cfgSmsKey').value.trim();
+
+    document.getElementById('radiusLabel').textContent = Number(app.settings.radiusKm).toFixed(1);
+    document.getElementById('minOrderLabel').textContent = app.settings.minOrder;
+    document.getElementById('manualAreaSelect').innerHTML = app.settings.localAreas.map(function(area) {
+      return '<option value="' + area + '">' + area + '</option>';
+    }).join('');
+
+    persistLocal();
+    await pushCloud();
+    showToast('Owner settings saved!');
+  }
+
+  function renderOwnerPriceEditor() {
+    document.getElementById('ownerPriceEditor').innerHTML = app.menu.map(function(item, mIdx) {
+      const inputs = item.variants.map(function(v, vIdx) {
+        return '<div>' +
+          '<span style="font-size:11px; color:var(--muted);">' + v.size + ' (₹)</span>' +
+          '<input type="number" class="form-input" style="margin:2px 0;" id="rate_' + mIdx + '_' + vIdx + '" value="' + v.price + '" />' +
+        '</div>';
+      }).join('');
+      return '<div style="margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:8px;">' +
+        '<strong>' + item.name + '</strong>' +
+        '<div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:6px; margin-top:6px;">' + inputs + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  async function saveUpdatedMenuRates() {
+    app.menu.forEach(function(item, mIdx) {
+      item.variants.forEach(function(v, vIdx) {
+        const val = Number(document.getElementById('rate_' + mIdx + '_' + vIdx).value);
+        if (val > 0) v.price = val;
+      });
+    });
+    persistLocal();
+    await pushCloud();
+    renderCustomerMenu();
+    showToast('Menu rates updated!');
+  }
+
+  function renderOwnerQrStandees() {
+    const baseUrl = window.location.origin + window.location.pathname;
+    const targets = [
+      { label: 'Table 1', query: '?table=1' },
+      { label: 'Table 2', query: '?table=2' },
+      { label: 'Table 3', query: '?table=3' },
+      { label: 'Table 4', query: '?table=4' },
+      { label: 'Table 5', query: '?table=5' },
+      { label: 'Counter Pickup', query: '?table=counter' },
+      { label: '1.5km Home Delivery', query: '?mode=delivery' }
+    ];
+    document.getElementById('ownerQrGrid').innerHTML = targets.map(function(t) {
+      const fullUrl = baseUrl + t.query;
+      return '<div class="qr-standee">' +
+        '<div style="font-weight:800; font-size:14px; color:var(--primary);">🥤 Delhi Juice</div>' +
+        '<div style="font-weight:800; font-size:15px; margin-top:2px;">' + t.label + '</div>' +
+        '<div class="qr-svg-wrap">' + OfflineQR.toSVG(fullUrl, 130) + '</div>' +
+        '<div style="font-size:10px; color:var(--muted);">Scan to Order Fresh Juice</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* =========================================================
+     8. ORDER PREPARE WORKER VIEW
+  ========================================================= */
+  function renderKitchenView() {
+    const sess = app.loggedSession;
+    document.getElementById('kitchenWorkerBadge').textContent = sess ? (sess.name + ' (' + sess.id + ')') : 'Order Prepare Worker';
+
+    document.getElementById('kitchenWaiterAlerts').innerHTML = app.alerts.map(function(a) {
+      return '<div class="banner banner-warn" style="display:flex; justify-content:space-between; align-items:center;">' +
+        '<span>🔔 Waiter requested at <b>' + a.label + '</b> (' + a.time + ')</span>' +
+        '<button type="button" class="btn btn-outline" style="padding:5px 10px;" data-action="dismiss-alert" data-alert-id="' + a.id + '">Done</button>' +
+      '</div>';
+    }).join('');
+
+    const activeOrders = app.orders.filter(function(o) {
+      return o.status !== 'Delivered' && o.status !== 'Cancelled';
+    });
+
+    const box = document.getElementById('kitchenOrdersList');
+    if (activeOrders.length === 0) {
+      box.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">No active orders to prepare right now.</div>';
+      return;
+    }
+
+    box.innerHTML = activeOrders.map(function(o) {
+      const itemsHtml = o.items.map(function(i) {
+        return '<div>• <b>' + i.name + '</b> (' + i.size + ') × ' + i.qty + '</div>';
+      }).join('');
+
+      let actionBtns = '';
+      if (o.status === 'Payment Verification Pending') {
+        actionBtns =
+          '<div class="banner banner-warn" style="margin:6px 0;">Check 12-Digit UPI UTR: <b>' + o.utr + '</b></div>' +
+          '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-emerald" data-action="ord-status" data-status="Preparing" data-id="' + o.id + '">✅ Confirm UTR &amp; Prepare</button>' +
+            '<button type="button" class="btn btn-red" data-action="ord-cancel" data-id="' + o.id + '">❌ Wrong UTR (Cancel)</button>' +
+          '</div>';
+      } else {
+        actionBtns =
+          '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">' +
+            '<button type="button" class="btn btn-outline" data-action="ord-status" data-status="Preparing" data-id="' + o.id + '">🥤 Preparing</button>' +
+            (o.mode === 'Delivery'
+              ? '<button type="button" class="btn btn-blue" data-action="ord-status" data-status="Out for Delivery" data-id="' + o.id + '">📦 Ready for Rider</button>'
+              : '<button type="button" class="btn btn-emerald" data-action="ord-status" data-status="Delivered" data-id="' + o.id + '">✅ Served / Done</button>') +
+          '</div>';
+      }
+
+      return '<div class="card">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+          '<strong>#' + o.id + ' • ' + o.label + '</strong>' +
+          '<span class="tag tag-amber">' + o.status + '</span>' +
+        '</div>' +
+        '<div style="font-size:12px; color:var(--muted); margin:3px 0;">' + o.name + ' • ' + o.time + ' • ' + o.payMethod + '</div>' +
+        '<div style="font-size:13px; margin:6px 0;">' + itemsHtml + '</div>' +
+        actionBtns +
+      '</div>';
+    }).join('');
+  }
+
+  /* =========================================================
+     9. DELIVERY PARTNER VIEW (1.5 KM RIDERS)
+  ========================================================= */
+  function renderDeliveryView() {
+    const sess = app.loggedSession;
+    document.getElementById('deliveryRiderBadge').textContent = sess ? (sess.name + ' (' + sess.id + ')') : 'Delivery Partner';
+
+    const delOrders = app.orders.filter(function(o) {
+      return o.mode === 'Delivery' && o.status !== 'Delivered' && o.status !== 'Cancelled';
+    });
+
+    const box = document.getElementById('deliveryRiderOrdersList');
+    if (delOrders.length === 0) {
+      box.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">No active 1.5km delivery orders right now.</div>';
+      return;
+    }
+
+    box.innerHTML = delOrders.map(function(o) {
+      const payBadge = o.payMethod === 'CASH'
+        ? '<span class="tag tag-amber">COLLECT CASH: ₹' + o.total + '</span>'
+        : '<span class="tag tag-green">ONLINE UPI (UTR: ' + o.utr + ')</span>';
+
+      return '<div class="card">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">' +
+          '<strong>#' + o.id + ' • ' + o.name + '</strong>' +
+          '<span class="tag tag-blue">' + o.status + '</span>' +
+        '</div>' +
+        '<div style="margin-bottom:6px;">' + payBadge + '</div>' +
+        '<div style="font-size:12px; margin-bottom:4px;">📞 <a href="tel:' + o.phone + '" style="font-weight:800;">' + o.phone + '</a></div>' +
+        '<div style="font-size:12px; background:#f8fafc; padding:8px; border-radius:8px; margin-bottom:8px;">📍 ' + o.address + ' (' + o.areaLabel + ')</div>' +
+        '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+          '<button type="button" class="btn btn-blue" data-action="rider-gps" data-id="' + o.id + '">📡 Share Live GPS</button>' +
+          (o.custGps ? '<a target="_blank" rel="noopener" href="https://maps.google.com/?q=' + o.custGps.lat + ',' + o.custGps.lng + '" class="btn btn-outline">🗺️ Navigate</a>' : '') +
+          '<button type="button" class="btn btn-outline" data-action="ord-status" data-status="Near Customer" data-id="' + o.id + '">📍 Near Customer</button>' +
+          '<button type="button" class="btn btn-emerald" data-action="ord-status" data-status="Delivered" data-id="' + o.id + '">✅ Mark Delivered</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function broadcastRiderGps(orderId) {
+    const o = app.orders.find(function(x) { return x.id === orderId; });
+    if (!o) return;
+    const sess = app.loggedSession;
+    o.riderName = sess ? sess.name : 'Delhi Juice Rider';
+    o.riderPhone = (sess && sess.phone) ? sess.phone : '9415706512';
+    o.status = 'Out for Delivery';
+
+    if (!navigator.geolocation) {
+      persistLocal();
+      pushCloud();
+      renderDeliveryView();
+      showToast('Status updated to Out for Delivery!');
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(async function(pos) {
+      o.riderGps = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      persistLocal();
+      await pushCloud();
+      renderDeliveryView();
+      showToast('Live GPS shared with customer!');
+    }, async function() {
+      persistLocal();
+      await pushCloud();
+      renderDeliveryView();
+      showToast('Out for Delivery updated (GPS permission off).');
+    }, { enableHighAccuracy: true });
+  }
+
+  /* =========================================================
+     10. HELP MODAL CONTENT
+  ========================================================= */
+  function openHelpModal(roleType) {
+    const role = roleType || app.activePanel;
+    const titleEl = document.getElementById('helpModalTitle');
+    const bodyEl = document.getElementById('helpModalBody');
+
+    if (role === 'kitchen') {
+      titleEl.textContent = '🆘 Order Prepare Worker Help';
+      bodyEl.innerHTML =
+        '<div class="card"><strong>1. Verify UPI Payments:</strong> Check the 12-digit UTR number on shop MobiKwik/UPI app before tapping Confirm UTR &amp; Prepare.</div>' +
+        '<div class="card"><strong>2. Personal Password:</strong> Keep your Unique Worker ID and personal password private. Contact the Owner if you forget your password.</div>';
+    } else if (role === 'delivery') {
+      titleEl.textContent = '🆘 Delivery Partner Help (1.5km Zone)';
+      bodyEl.innerHTML =
+        '<div class="card"><strong>1. 1.5 km Delivery Boundary:</strong> Deliveries operate within 1.5 km of Bhabha Nagar Gate, Sanigawa Road, Kanpur Nagar 208021.</div>' +
+        '<div class="card"><strong>2. Payment Check:</strong> Collect cash only for Cash orders. Online UPI orders are pre-verified by UTR.</div>';
+    } else {
+      titleEl.textContent = '🆘 Delhi Juice Customer Help';
+      bodyEl.innerHTML =
+        '<div class="card"><strong>1. Dine-In, Counter &amp; 1.5km Delivery:</strong> Choose your mode at the top. For home delivery within 1.5 km of Bhabha Nagar Gate, Sanigawa Road, verify GPS or select your local area.</div>' +
+        '<div class="card"><strong>2. Online UPI Payment:</strong> Pay to <b>9415706512@mbk</b> and enter your exact 12-digit UTR number.</div>' +
+        '<div class="card"><strong>3. Shop Contact:</strong> Bhabha Nagar Gate, Sanigawa Road, Kanpur Nagar 208021 • Call: <a href="tel:9415706512">9415706512</a></div>';
+    }
+    openModal('helpModal');
+  }
+
+  function setOwnerFilter(filterVal, btnId) {
+    app.ownerOrderFilter = filterVal;
+    ['oFltAll', 'oFltVerify', 'oFltPrep', 'oFltDone', 'oFltCancel'].forEach(function(id) {
+      document.getElementById(id).classList.toggle('active', id === btnId);
+    });
+    renderOwnerOrders();
+  }
+
+  /* =========================================================
+     11. UNIFIED GLOBAL EVENT DELEGATION (100% RELIABLE)
+  ========================================================= */
+  document.addEventListener('click', async function(e) {
+    const closeTarget = e.target.closest('[data-close]');
+    if (closeTarget) {
+      closeModal(closeTarget.getAttribute('data-close'));
+      return;
+    }
+
+    const actionEl = e.target.closest('[data-action]');
+    if (!actionEl) return;
+
+    const action = actionEl.getAttribute('data-action');
+
+    switch (action) {
+      case 'open-partner-portal':
+        openStaffPortalModal('kitchen');
+        break;
+      case 'open-track':
+        openTrackModal();
+        break;
+      case 'call-waiter':
+        await triggerCallWaiter();
+        break;
+      case 'open-wifi':
+        openModal('wifiModal');
+        break;
+      case 'open-help':
+        openHelpModal(actionEl.getAttribute('data-role') || app.activePanel);
+        break;
+      case 'set-mode':
+        setOrderMode(actionEl.getAttribute('data-mode'));
+        break;
+      case 'verify-gps':
+        verifyCustomerGps();
+        break;
+      case 'confirm-area':
+        confirmManualArea();
+        break;
+      case 'cart-inc':
+        modifyCartItem(actionEl.getAttribute('data-id'), Number(actionEl.getAttribute('data-idx')), 1);
+        break;
+      case 'cart-dec':
+        modifyCartItem(actionEl.getAttribute('data-id'), Number(actionEl.getAttribute('data-idx')), -1);
+        break;
+      case 'open-checkout':
+        openCheckoutModal();
+        break;
+      case 'pay-mode':
+        selectPaymentMode(actionEl.getAttribute('data-pay'));
+        break;
+      case 'place-order':
+        await placeCustomerOrder();
+        break;
+      case 'search-track':
+        runOrderSearch();
+        break;
+      case 'portal-role':
+        selectPortalRole(actionEl.getAttribute('data-role'));
+        break;
+      case 'login-owner':
+        loginOwner();
+        break;
+      case 'verify-staff-id':
+        verifyWorkerUniqueId();
+        break;
+      case 'login-worker-existing':
+        loginWithExistingWorkerPassword();
+        break;
+      case 'login-worker-setup':
+        await completeFirstTimeWorkerSetup();
+        break;
+      case 'staff-logout':
+        logoutToCustomer();
+        break;
+      case 'owner-sub':
+        switchOwnerSub(actionEl.getAttribute('data-sub'));
+        break;
+      case 'owner-filter':
+        setOwnerFilter(actionEl.getAttribute('data-flt'), actionEl.id);
+        break;
+      case 'regen-staff-id':
+        previewNewStaffId();
+        break;
+      case 'create-staff-id':
+        await createNewStaffAccount();
+        break;
+      case 'capture-shop-gps':
+        captureShopGps();
+        break;
+      case 'save-settings':
+        await saveAllShopSettings();
+        break;
+      case 'save-prices':
+        await saveUpdatedMenuRates();
+        break;
+      case 'print-qrs':
+        window.print();
+        break;
+      case 'dismiss-alert': {
+        const aId = Number(actionEl.getAttribute('data-alert-id'));
+        app.alerts = app.alerts.filter(function(a) { return a.id !== aId; });
+        persistLocal();
+        await pushCloud();
+        if (app.activePanel === 'owner') renderOwnerOrders();
+        if (app.activePanel === 'kitchen') renderKitchenView();
+        break;
+      }
+      case 'ord-status':
+        await updateOrderStatus(actionEl.getAttribute('data-id'), actionEl.getAttribute('data-status'));
+        break;
+      case 'ord-cancel':
+        await cancelInvalidUtrOrder(actionEl.getAttribute('data-id'));
+        break;
+      case 'rider-gps':
+        broadcastRiderGps(actionEl.getAttribute('data-id'));
+        break;
+      case 'staff-reset': {
+        const sId = actionEl.getAttribute('data-id');
+        const acc = app.staffAccounts.find(function(a) { return a.id === sId; });
+        if (acc) {
+          acc.password = '';
+          persistLocal();
+          await pushCloud();
+          renderStaffAccountLists();
+          showToast('Password reset for ' + sId + '. Worker can set a new one on next login.');
+        }
+        break;
+      }
+      case 'staff-toggle': {
+        const sId = actionEl.getAttribute('data-id');
+        const acc = app.staffAccounts.find(function(a) { return a.id === sId; });
+        if (acc) {
+          acc.active = !acc.active;
+          persistLocal();
+          await pushCloud();
+          renderStaffAccountLists();
+          showToast(sId + (acc.active ? ' enabled.' : ' disabled.'));
+        }
+        break;
+      }
+      case 'staff-del': {
+        const sId = actionEl.getAttribute('data-id');
+        app.staffAccounts = app.staffAccounts.filter(function(a) { return a.id !== sId; });
+        persistLocal();
+        await pushCloud();
+        renderStaffAccountLists();
+        showToast('Removed ID ' + sId);
+        break;
+      }
+    }
+  });
+
+  function init() {
+    if (!app.settings.ownerPin) app.settings.ownerPin = '@DJK';
+    if (!app.settings.shopLat) app.settings.shopLat = 26.3992;
+    if (!app.settings.shopLng) app.settings.shopLng = 80.3865;
+    if (Number(app.settings.radiusKm) !== 1.5) app.settings.radiusKm = 1.5;
+    if (!Array.isArray(app.settings.localAreas) || app.settings.localAreas.length === 0) {
+      app.settings.localAreas = DEFAULT_AREAS_15KM;
+    }
+    persistLocal();
+
+    document.getElementById('tableSelectEl').addEventListener('change', function(e) {
+      app.table = e.target.value;
+      if (app.activePanel === 'customer' && app.orderMode === 'Dine-In') {
+        document.getElementById('activeContextBadge').textContent = app.table;
+      }
+      showToast('Selected ' + app.table);
+    });
+
+    document.getElementById('inpUpiUtr').addEventListener('input', evaluateOrderReadiness);
+    document.getElementById('chkUpiPaidConfirm').addEventListener('change', evaluateOrderReadiness);
+    document.getElementById('newStaffRole').addEventListener('change', previewNewStaffId);
+
+    const params = new URLSearchParams(window.location.search);
+    const tParam = params.get('table');
+    const mParam = params.get('mode');
+    const pParam = params.get('panel');
+
+    if (tParam) {
+      if (tParam.toLowerCase() === 'counter') {
+        setOrderMode('Counter');
+      } else {
+        const digits = tParam.replace(/[^0-9]/g, '');
+        if (digits) {
+          app.table = 'Table ' + digits;
+          document.getElementById('tableSelectEl').value = app.table;
+        }
+        setOrderMode('Dine-In');
+      }
+    }
+    if (mParam && mParam.toLowerCase() === 'delivery') {
+      setOrderMode('Delivery');
+    }
+
+    document.getElementById('radiusLabel').textContent = Number(app.settings.radiusKm).toFixed(1);
+    document.getElementById('minOrderLabel').textContent = app.settings.minOrder;
+    document.getElementById('manualAreaSelect').innerHTML = app.settings.localAreas.map(function(area) {
+      return '<option value="' + area + '">' + area + '</option>';
+    }).join('');
+
+    renderCustomerMenu();
+    refreshCartBar();
+
+    if (pParam === 'owner' || pParam === 'kitchen' || pParam === 'delivery') {
+      openStaffPortalModal(pParam);
+    }
+
+    setInterval(async function() {
+      await pullCloud();
+      if (app.activePanel === 'owner' && app.ownerSub === 'orders') renderOwnerOrders();
+      if (app.activePanel === 'kitchen') renderKitchenView();
+      if (app.activePanel === 'delivery') renderDeliveryView();
+      if (!document.getElementById('trackModal').classList.contains('hidden')) {
+        const q = document.getElementById('trackQueryInput').value.trim();
+        if (q) runOrderSearch();
+      }
+    }, 6000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
